@@ -1,0 +1,36 @@
+is_global = true
+
+# EnableGenerateDocumentationFile: Set GenerateDocumentationFile to true to enable IDE0005 on build
+# Nothing here is a library with XML docs; IDE0005 stays in the IDE only
+# https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0005
+dotnet_diagnostic.EnableGenerateDocumentationFile.severity = none
+
+# CA1031: Do not catch general exception types
+# A failing attempt shows its exception in the table instead of stopping the other attempts
+# https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1031
+dotnet_diagnostic.CA1031.severity = none
+
+# CA1303: Do not pass literals as localized parameters
+# The console app is in English only
+# https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1303
+dotnet_diagnostic.CA1303.severity = none
+
+# CA1304: Specify CultureInfo
+# Puzzle inputs are ASCII digits and letters: the culture matters only for decimals, passed where needed
+# https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1304
+dotnet_diagnostic.CA1304.severity = none
+
+# CA1305: Specify IFormatProvider
+# Puzzle inputs are ASCII digits and letters: the culture matters only for decimals, passed where needed
+# https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1305
+dotnet_diagnostic.CA1305.severity = none
+
+# CA1311: Specify a culture or use an invariant version
+# Puzzle inputs are ASCII digits and letters: the culture matters only for decimals, passed where needed
+# https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1311
+dotnet_diagnostic.CA1311.severity = none
+
+# CA2007: Consider calling ConfigureAwait on the awaited task
+# Application code, as Microsoft advises
+# https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca2007
+dotnet_diagnostic.CA2007.severity = none

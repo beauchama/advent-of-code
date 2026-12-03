@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <AocRoot>$(MSBuildThisFileDirectory)</AocRoot>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Configure .csproj">
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest-all</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(AocRoot)artifacts</ArtifactsPath>
+    <IsPackable>false</IsPackable>
+
+    <!-- Configure packages which are only Development dependency -->
+    <!-- https://github.com/NuGet/Home/wiki/DevelopmentDependency-support-for-PackageReference -->
+    <DevAssets>runtime;build;native;contentfiles;analyzers;buildtransitive</DevAssets>
+  </PropertyGroup>
+
+  <ItemGroup Label="Configure analyzer rules">
+    <GlobalAnalyzerConfigFiles Include="$(AocRoot)rules/*.editorconfig" />
+  </ItemGroup>
+</Project>

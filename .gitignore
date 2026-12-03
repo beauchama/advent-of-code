@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+
+# Advent of Code asks not to publish puzzle inputs.
+inputs/**/*.txt
+
+# Benchmarks depend on the machine that ran them.
+history/
+
+# Build output (UseArtifactsOutput)
+artifacts/

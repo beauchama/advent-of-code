@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+# Runs the app in Release, so benchmarks mean something: ./aoc, ./aoc run 3, ./aoc bench 3, ./aoc --help.
+exec dotnet run --project "$(dirname "$0")/src/AdventOfCode" -c Release -- "$@"

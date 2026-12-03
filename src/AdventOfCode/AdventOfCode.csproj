@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>aoc</AssemblyName>
+    <RootNamespace>AdventOfCode</RootNamespace>
+    <!-- Turns on the trimming and AOT analyzers: they warn on any reflection that slips in. -->
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup Label="Packages">
+    <PackageReference Include="Spectre.Console" />
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+
+  <ItemGroup Label="Source generator">
+    <ProjectReference Include="..\AdventOfCode.Generators\AdventOfCode.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <CompilerVisibleProperty Include="AocRoot" />
+    <CompilerVisibleProperty Include="MSBuildProjectDirectory" />
+  </ItemGroup>
+
+  <ItemGroup Label="Usings">
+    <Using Include="Spectre.Console" />
+    <Using Include="System.Globalization" />
+  </ItemGroup>
+</Project>

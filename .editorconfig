@@ -1,0 +1,23 @@
+root = true
+
+# All files
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{csproj,json,props,slnx,targets}]
+indent_size = 2
+
+# Windows files
+[*.{cmd,cs,csproj,json,props,slnx,targets}]
+end_of_line = crlf
+
+# Linux files
+[{aoc,*.sh}]
+end_of_line = lf
+
+[*.cs]
+dotnet_sort_system_directives_first = false
