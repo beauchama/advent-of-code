@@ -48,7 +48,7 @@ internal static class BenchView
                 .AddColumn("Answer")
                 .AddColumn(new TableColumn("Median").RightAligned())
                 .AddColumn(new TableColumn("Allocated").RightAligned())
-                .AddColumn(new TableColumn("Calls").RightAligned())
+                .AddColumn(new TableColumn("Samples").RightAligned())
                 .AddColumn(new TableColumn("Ratio").RightAligned())
                 .AddColumn(new TableColumn("Δ time").RightAligned())
                 .AddColumn(new TableColumn("Δ alloc").RightAligned());
@@ -89,7 +89,7 @@ internal static class BenchView
                     Display.Answer(measurement.Answer, measurement.Answer == reference),
                     Display.Time(measurement.MedianNanoseconds),
                     Display.Bytes(measurement.AllocatedPerCall),
-                    $"{measurement.Calls:N0}",
+                    $"{measurement.Samples:N0}",
                     Ratio(ratio, measurement.Answer == reference),
                     previous is null ? "[dim]new[/]" : Display.TimeChange(record.MedianNanoseconds, previous.MedianNanoseconds),
                     previous is null ? "[dim]new[/]" : Display.BytesChange(record.AllocatedBytes, previous.AllocatedBytes));

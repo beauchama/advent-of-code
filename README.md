@@ -87,6 +87,7 @@ and shows:
 - **Median**: the time of a call. Calls shorter than 10 µs are timed in batches, since a `Stopwatch` tick is 100 ns
   on Windows.
 - **Allocated**: the bytes allocated per call, on every thread.
+- **Samples**: how many times it was timed, 10,000 at most. A batch counts as one.
 - **Ratio**: the median over the fastest attempt that finds the same answer as the first one.
 - **Δ time**, **Δ alloc**: the change since the last benchmark of that attempt, on the same machine, in the same
   build and on the same input.
@@ -107,7 +108,7 @@ It's a quick benchmark, made to compare attempts while solving. For numbers to p
   reuses the last output.
 - **Benchmark.** The warm-up lets tiered compilation recompile each attempt with full optimizations (after 30 calls,
   in the background), and a full GC runs before measuring, so a collection left over from the warm-up doesn't land
-  in the numbers.
+  in the numbers. The warm-up also sizes the batches: they double until one lasts 10 µs.
 
 ## Conventions
 
