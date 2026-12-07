@@ -22,4 +22,9 @@
     <Using Include="Spectre.Console" />
     <Using Include="System.Globalization" />
   </ItemGroup>
+
+  <!-- Only shows the inputs in the IDE: the app reads them from the root of the repository. -->
+  <ItemGroup Label="Inputs">
+    <None Include="$(AocRoot)inputs/**/*.txt" LinkBase="inputs" />
+  </ItemGroup>
 </Project>
