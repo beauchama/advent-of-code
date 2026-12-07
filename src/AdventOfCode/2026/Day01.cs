@@ -19,8 +19,8 @@ internal static class Day01
             }
         }
 
-        int[] a = [.. ids.OrderByDescending(i => i.Value).Take(3).Select(i => i.Key)];
-        return a[0] * a[1] * a[2];
+        int[] topThree = [.. ids.OrderByDescending(i => i.Value).Take(3).Select(i => i.Key)];
+        return topThree[0] * topThree[1] * topThree[2];
     }
 
     [Part(1)]
